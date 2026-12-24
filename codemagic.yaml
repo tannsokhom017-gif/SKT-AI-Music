@@ -6,31 +6,16 @@ workflows:
     environment:
       java: 17
     scripts:
-      - name: Check project and build debug APK
+      - name: Build debug APK
         script: |
           set -e
-
-          echo "Searching for Android project..."
-          if [ -f "settings.gradle.kts" ] && [ -f "app/build.gradle.kts" ]; then
-            PROJECT_DIR="."
-          elif [ -f "SKTAIMusicAdMob/settings.gradle.kts" ] && [ -f "SKTAIMusicAdMob/app/build.gradle.kts" ]; then
-            PROJECT_DIR="SKTAIMusicAdMob"
-          else
-            echo "ERROR: Android project files were not found."
-            echo "Repository contents:"
-            pwd
-            ls -la
-            echo "Searching for Gradle and manifest files:"
-            find . -maxdepth 6 -type f \( -name "settings.gradle.kts" -o -name "build.gradle.kts" -o -name "AndroidManifest.xml" \)
-            exit 1
-          fi
-
-          echo "Android project directory: ${PROJECT_DIR}"
-          test -f "${PROJECT_DIR}/app/src/main/AndroidManifest.xml"
-
+          echo "Checking Android project files..."
+          test -f settings.gradle.kts
+          test -f app/build.gradle.kts
+          test -f app/src/main/AndroidManifest.xml
+          echo "Building Android debug APK..."
           curl -L --fail --silent --show-error https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle-8.9-bin.zip
           unzip -q /tmp/gradle-8.9-bin.zip -d /tmp
-          /tmp/gradle-8.9/bin/gradle -p "${PROJECT_DIR}" --no-daemon :app:assembleDebug
-
+          /tmp/gradle-8.9/bin/gradle -p . --no-daemon :app:assembleDebug
     artifacts:
-      - "**/app/build/outputs/apk/debug/*.apk"
+      - "app/build/outputs/apk/debug/*.apk"
