@@ -9,19 +9,13 @@ workflows:
       - name: Build debug APK
         script: |
           set -e
-          if [ -f "settings.gradle.kts" ]; then
-            PROJECT_DIR="."
-          elif [ -f "SKTAIMusicAdMob/settings.gradle.kts" ]; then
-            PROJECT_DIR="SKTAIMusicAdMob"
-          else
-            echo "ERROR: Could not find settings.gradle.kts at repository root or in SKTAIMusicAdMob/"
-            exit 1
-          fi
-
-          echo "Using Android project directory: ${PROJECT_DIR}"
+          echo "Checking Android project files..."
+          test -f settings.gradle.kts
+          test -f app/build.gradle.kts
+          test -f app/src/main/AndroidManifest.xml
+          echo "Building Android debug APK..."
           curl -L --fail --silent --show-error https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle-8.9-bin.zip
           unzip -q /tmp/gradle-8.9-bin.zip -d /tmp
-          /tmp/gradle-8.9/bin/gradle -p "${PROJECT_DIR}" --no-daemon :app:assembleDebug
-
+          /tmp/gradle-8.9/bin/gradle -p . --no-daemon :app:assembleDebug
     artifacts:
-      - "**/app/build/outputs/apk/debug/*.apk"
+      - "app/build/outputs/apk/debug/*.apk"

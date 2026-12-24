@@ -9,12 +9,9 @@
 - Google AdMob banner using Google's official TEST banner unit
 
 ## Important before release
-This project uses Google's sample AdMob App ID and TEST banner ad unit. They do not earn money.
-Never click your own ads. Do not ask users to click ads. Keep test ads enabled while testing.
-To earn from ads, create/verify your own AdMob account, register this app, create a banner ad unit,
-and replace BOTH IDs in the project:
-1. App ID in `app/src/main/AndroidManifest.xml`
-2. Banner unit ID in `MainActivity.kt` (`TEST_BANNER_ID`)
+This project has been configured with the AdMob App ID and Banner Ad Unit ID supplied by the app owner.
+For development, use Google's official test ad unit IDs or a registered test device. Never click your own live ads or ask users to click ads.
+Before release, verify the AdMob app, store listing, privacy disclosures, consent requirements, and ad serving status.
 
 Google may require app review / app-ads.txt / privacy disclosures and consent configuration
 depending on your app, traffic, region and applicable policies. Revenue is not guaranteed.
