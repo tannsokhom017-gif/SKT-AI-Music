@@ -21,7 +21,7 @@ workflows:
           echo "Using Android project directory: ${PROJECT_DIR}"
           curl -L --fail --silent --show-error https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle-8.9-bin.zip
           unzip -q /tmp/gradle-8.9-bin.zip -d /tmp
-          /tmp/gradle-8.9/bin/gradle -p "${PROJECT_DIR}" --no-daemon clean assembleDebug
+          /tmp/gradle-8.9/bin/gradle -p "${PROJECT_DIR}" --no-daemon :app:assembleDebug
 
     artifacts:
       - "**/app/build/outputs/apk/debug/*.apk"
